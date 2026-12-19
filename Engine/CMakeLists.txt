@@ -40,35 +40,59 @@ target_compile_definitions(${ENGINE_TARGET_NAME} PUBLIC
 	LOG_FILE_PATH="${CMAKE_BINARY_DIR}/${GAME_TARGET_NAME}/$<CONFIG>/${LOG_FILE_NAME}"
 )
 
-
 target_include_directories(${ENGINE_TARGET_NAME} PUBLIC
 	"${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
 
 include(FetchContent)
+# moves _deps to the root, so delete ./build doesn't need to clone again
+set(FETCHCONTENT_BASE_DIR "${CMAKE_SOURCE_DIR}/_deps")
 
-# add sfml lib, version 3.0.2
+# only clone deps if ./_deps folder is empty
+file(GLOB existing_dep_sources LIST_DIRECTORIES true "${FETCHCONTENT_BASE_DIR}/*-src")
+foreach(dep_src_dir IN LISTS existing_dep_sources)
+	if(EXISTS "${dep_src_dir}/CMakeLists.txt")
+		cmake_path(GET dep_src_dir FILENAME dep_name)
+		string(REGEX REPLACE "-src" "" dep_name "${dep_name}")
+		string(TOUPPER dep_name "${dep_name}")
+		set(FETCHCONTENT_SOURCE_DIR_${dep_name} "${dep_src_dir}")
+	endif()
+endforeach()
+
+
+# add sfml lib, version 3.1.0
 set(SFML_LIB_NAME SFML)
-FetchContent_Declare(
-	${SFML_LIB_NAME}
-	GIT_REPOSITORY 	https://github.com/SFML/SFML
-	GIT_TAG 		3.0.2
-	GIT_SHALLOW 	FALSE
-)
-FetchContent_MakeAvailable(${SFML_LIB_NAME})
+find_package(${SFML_LIB_NAME} 3.1 COMPONENTS System Window Graphics Audio QUIET)
+if(NOT SFML_FOUND)
+	set(SFML_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
+	set(SFML_BUILD_NETWORK OFF )
+	set(SFML_BUILD_DOC OFF CACHE BOOL "" FORCE)
+	set(SFML_BUILD_TEST_SUITE OFF CACHE BOOL "" FORCE)
 
-# add Box2D lib, version 3.1.1
-set(BOX2D_LIB_NAME Box2D)
-FetchContent_Declare(
-	${BOX2D_LIB_NAME}
-	GIT_REPOSITORY https://github.com/erincatto/box2d
-	GIT_TAG v3.1.1
-	GIT_SHALLOW FALSE
-)
-FetchContent_MakeAvailable(${BOX2D_LIB_NAME})
-	
+	FetchContent_Declare(
+		${SFML_LIB_NAME}
+		GIT_REPOSITORY 	https://github.com/SFML/SFML
+		GIT_TAG 		3.1.0
+		GIT_SHALLOW 	TRUE
+		)
+	FetchContent_MakeAvailable(${SFML_LIB_NAME})
+endif()
+
+# add Box2D lib, version 3.2
+set(BOX2D_LIB_NAME box2d)
+find_package(${BOX2D_LIB_NAME} 3.2 QUIET)
+if(NOT box2d_FOUND)
+	FetchContent_Declare(
+		${BOX2D_LIB_NAME}
+		GIT_REPOSITORY 	https://github.com/erincatto/box2d
+		GIT_TAG 		v3.2.0
+		GIT_SHALLOW 	TRUE
+	)
+	FetchContent_MakeAvailable(${BOX2D_LIB_NAME})
+endif()
+
 # Libraries to include
-set(SFML_LIBS
+set(ENGINE_LIBS
 	sfml-system
 	sfml-window
 	sfml-graphics
@@ -76,7 +100,7 @@ set(SFML_LIBS
 	box2d
 )
 	
-target_link_libraries(${ENGINE_TARGET_NAME} PUBLIC ${SFML_LIBS})
+target_link_libraries(${ENGINE_TARGET_NAME} PUBLIC ${ENGINE_LIBS})
 
 function(CopyLibToTarget TARGET_NAME LIB_NAME)
 	add_custom_command(TARGET ${TARGET_NAME}
@@ -89,6 +113,6 @@ function(CopyLibToTarget TARGET_NAME LIB_NAME)
 endfunction()
 
 # copy sfml lib files to the engine
-foreach(libraryItem ${SFML_LIBS})
+foreach(libraryItem ${ENGINE_LIBS})
 	CopyLibToTarget(${ENGINE_TARGET_NAME} ${libraryItem})
 endforeach()

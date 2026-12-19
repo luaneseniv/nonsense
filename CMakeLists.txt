@@ -2,9 +2,6 @@
 
 cmake_minimum_required(VERSION 4.1.2) 
 
-set(CMAKE_GENERATOR "Ninja" CACHE INTERNAL "Cmake Generator" FORCE)
-# set(CMAKE_GENERATOR "Makefiles" CACHE INTERNAL "Cmake Generator" FORCE)
-
 project(Nonsense
 	VERSION 0.1.0
 	LANGUAGES C CXX
