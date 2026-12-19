@@ -12,10 +12,7 @@ Application::Application(unsigned int windowWidth, unsigned int windowHeight,con
         mTickClock{},
         mCurrentWorld{nullptr},
         mCleanCycleIterval{15.0f},
-        mCleanCycleClock{},
-        // test
-        mFpsText{mFont},
-        testClock{}
+        mCleanCycleClock{}
 {
     // init the logger
 #ifdef LOG_FILE_PATH
@@ -23,6 +20,10 @@ Application::Application(unsigned int windowWidth, unsigned int windowHeight,con
 #else
     Logger::Get().Init("temp.log");
 #endif
+
+#ifdef DEVELOPMENT_BUILD
+
+#endif //DEVELOPMENT_BUILD
 
 }
 
@@ -51,17 +52,16 @@ void Application::Run()
     float targetDeltaTime = 1.0f / mTargetFrameRate;
     float accumulatedTime = 0.0f;
     
-    //////////// TEST /////////////
-    mFpsText.setCharacterSize(20);
-    mFpsText.setFillColor(sf::Color::White);
-    mFpsText.setPosition({10.f, 10.f});
+    
+#ifdef DEVELOPMENT_BUILD
+    mFpsText.emplace(mFont);
+    // testClock = sf::Clock{};
+    mFpsText->setCharacterSize(20);
+    mFpsText->setFillColor(sf::Color::White);
+    mFpsText->setPosition({10.f, 10.f});
     mFrameCount = 0;
     testClock.reset();
-    //////////////////////////////
 
-#ifdef SHIPPING_BUILD
-    NS_LOG("Starting the game... Shipping build.");
-#else
     NS_LOG("Starting the game... Development build.");
 #endif
 
@@ -133,36 +133,20 @@ void Application::InternalTick(float deltaTime)
 
 void Application::Render()
 {
-    //////// TEST ///////////
-    mFrameCount++;
-
-    accumulator += testClock.restart().asSeconds();
-    // Update the FPS display every second
-    if (accumulator >= 1.0f)
-    {
-        //NS_LOG("Frame Count %d", mFrameCount);
-        mFPS = mFrameCount / accumulator;
-
-        // Format the FPS value for display
-        std::stringstream ss;
-        ss << std::fixed << std::setprecision(4) << mFPS << " FPS";
-        mFpsText.setString(ss.str());
-        mFrameCount = 0;
-        accumulator = 0.0f;
-    }
-    
-    mWindow.draw(mFpsText);
-    //////// End TEST ////////////////
-
     if(mCurrentWorld)
     {
         mCurrentWorld->Render(mWindow);
     }
 
-    // Debug: Draw debug shapes
-    PhysicsSystem::Get().DrawDebug();
-    // end debug
+#ifdef DEVELOPMENT_BUILD
+    if (mDrawDebug)
+    {
+        ShowFPS();
 
+        // Draw debug shapes
+        PhysicsSystem::Get().DrawDebug();
+    }
+#endif //DEVELOPMENT_BUILD
 
 }
 
@@ -175,4 +159,32 @@ sf::Vector2u Application::GetWindowSize() const
 {
     return mWindow.getSize();
 }
+
+#pragma region debug
+void Application::ShowFPS()
+{
+    mFrameCount++;
+
+    accumulator += testClock.restart().asSeconds();
+    // Update the FPS display every second
+    if (accumulator >= 1.0f)
+    {
+        //NS_LOG("Frame Count %d", mFrameCount);
+        mFPS = mFrameCount / accumulator;
+
+        // Format the FPS value for display
+        // std::stringstream ss;
+        // ss << std::fixed << std::setprecision(4) << mFPS << " FPS";
+        char buffer[12];
+        sprintf(buffer, "%.2f FPS", mFPS);
+        // mFpsText->setString(ss.str());
+        mFpsText->setString(buffer);
+        mFrameCount = 0;
+        accumulator = 0.0f;
+    }
+    
+    mWindow.draw(mFpsText.value());
+}
+
+#pragma endregion //debug
 } // namespace Nonsense

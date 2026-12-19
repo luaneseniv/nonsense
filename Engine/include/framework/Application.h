@@ -37,24 +37,30 @@ private:
 
     TSharedPtr<UWorld> mCurrentWorld;
 
-#pragma region test
+public: // getters setters
+    sf::Vector2u GetWindowSize() const;
+    TSharedPtr<UWorld> GetCurrentWorld() const { return mCurrentWorld; }
+
+    void SetTargetFramerate(float newFramerate);
+
+#ifdef DEVELOPMENT_BUILD
 private:
     float accumulator = 0.0f;
     float mFPS = 0.0f;
     int mFrameCount = 0;
+    bool mDrawDebug;
+
     sf::Clock testClock;
-    sf::Text mFpsText;
-    const sf::Font mFont{"SpaceInvaders/content/fonts/JetBrainsMono-Medium.ttf"};
-#pragma endregion
+    TOptional<sf::Text> mFpsText;
+    sf::Font mFont;
 
-public: // getters setters
-    sf::Vector2u GetWindowSize() const;
-    TSharedPtr<UWorld> GetCurrentWorld() const { return mCurrentWorld; };
+    void ShowFPS();
 
-    void SetTargetFramerate(float newFramerate);
-
+public:
+    void SetDrawDebug(const sf::Font& font, bool isEnabled = false) { mFont = font; mDrawDebug = isEnabled; }
+    void SetDrawDebug(sf::Font&& font, bool isEnabled = false) { mFont = MoveTemp(font); mDrawDebug = isEnabled; }
+#endif //DEVELOPMENT_BUILD
 };
-
 
 template <typename WorldType>
 TWeakPtr<WorldType> Application::LoadWorld()

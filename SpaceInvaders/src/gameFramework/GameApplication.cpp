@@ -20,6 +20,12 @@ GameApplication::GameApplication()
 {
     SetTargetFramerate(60.0f);
     AssetManager::Get().SetContentDirectory(GetContentDirectory());
+    
+#ifdef DEVELOPMENT_BUILD
+    
+    SetDrawDebug(sf::Font {GetContentDirectory() + "/fonts/JetBrainsMono-Medium.ttf"}, true);
+#endif //DEVELOPMENT_BUILD
+
     // TEST: Create new world.
     testWorld = LoadWorld<UWorld>();
 

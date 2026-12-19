@@ -22,6 +22,12 @@ TUniquePtr<T> MakeUniquePtr(Args&&... args)
 	return std::make_unique<T>(std::forward<Args>(args)...);
 }
 
+template <class T>
+constexpr std::remove_reference_t<T>&& MoveTemp(T&& t)
+{
+	return std::move<T>(t);
+}
+
 template <typename T>
 using TSharedPtr = std::shared_ptr<T>;
 
