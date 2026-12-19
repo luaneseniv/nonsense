@@ -6,27 +6,20 @@
 namespace Nonsense
 {
 
-ULaserComponent::ULaserComponent(AActor *owner, float attackRate)
+ULaserComponent::ULaserComponent(AActor *owner, float fireRate)
     : UWeaponComponent{owner},
     mCooldownClock{},
-    mAttackRate{attackRate}
+    mFireRate{fireRate}
 {
 
 }
 
-bool ULaserComponent::CanAttack() const
-{
-    return true;
-}
 
-bool ULaserComponent::IsOnCooldown() const
+void ULaserComponent::FireImpl()
 {
-    return mCooldownClock.getElapsedTime().asSeconds() < mAttackRate;
-}
+    UWeaponComponent::FireImpl();
 
-void ULaserComponent::AttackImpl()
-{
-    mCooldownClock.restart();
+    // Spawn the projectile
     TWeakPtr<ALaserBeam> laserBeam = GetOwner()->GetCurrentWorld()->SpawnActor<ALaserBeam>(GetOwner());
     laserBeam.lock()->SetActorLocation(GetOwner()->GetActorLocation());
     laserBeam.lock()->SetActorRotation(GetOwner()->GetActorRotation());

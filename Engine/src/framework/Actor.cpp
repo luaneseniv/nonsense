@@ -18,6 +18,7 @@ AActor::AActor(UWorld* owningWorld, const FString& texturePath)
     mPhysicsEnabled{false},
     mTexture{AssetManager::Get().GetPlaceHolderTexture()},
     mSprite{*mTexture},
+    mSensorBound{},
     mShapeIds{}
 {
     SetTexture(texturePath);
@@ -158,6 +159,12 @@ bool AActor::IsActorOutOfWindow() const
 }
 
 #pragma region PHYSICS
+void AActor::SetSensorBound(const sf::Vector2f &offset, float radius)
+{
+    mSensorBound.offset = offset;
+    mSensorBound.radius = radius;
+}
+
 void AActor::SetEnablePhysics(bool enable, bool isBullet)
 {
     mPhysicsEnabled = enable;
@@ -204,7 +211,7 @@ void AActor::UpdatePhysicsBodyTransform()
     }
 
 }
-#pragma endregion
+#pragma endregion //PHYSICS
 
 void AActor::OnActorBeginOverlap(AActor *other)
 {
@@ -269,7 +276,8 @@ sf::Vector2f AActor::GetActorPivot() const
 {
     return mSprite.getOrigin();
 }
-#pragma endregion
+
+#pragma endregion // GET_SET
 
 } // namespace Nonsene
 

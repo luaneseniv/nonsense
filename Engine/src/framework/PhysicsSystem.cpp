@@ -48,10 +48,12 @@ b2BodyId PhysicsSystem::AddListener(AActor *listener, bool isBullet)
     b2BodyId bodyId = b2CreateBody(mPhysicsWorldId, &bodyDef);
 
     // Creates circle collider shape
-    float radius = listener->GetActorRadius() * GetPhysicsScale();
+    // float radius = listener->GetActorRadius() * GetPhysicsScale();
+    FSensorBound sensorBound = listener->GetSensorBound();
     b2Circle circle;
-    circle.center = b2Vec2_zero;
-    circle.radius = radius;
+    circle.center = ToB2Vector2(sensorBound.offset);
+    ScaleVector(circle.center, GetPhysicsScale());
+    circle.radius = sensorBound.radius * GetPhysicsScale();
 
     
     // Shape definitions

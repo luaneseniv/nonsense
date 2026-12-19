@@ -10,15 +10,16 @@ add_executable(${GAME_TARGET_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/include/player/PlayerSpaceship.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/player/PlayerSpaceship.cpp
 
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/component/weapon/WeaponComponent.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/component/weapon/WeaponComponent.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/WeaponTypes.h
 
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/component/WeaponComponent.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/component/WeaponComponent.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/component/weapon/LaserComponent.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/component/weapon/LaserComponent.cpp
 
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/projectile/ProjectileData.h
     ${CMAKE_CURRENT_SOURCE_DIR}/include/projectile/Projectile.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/projectile/Projectile.cpp
-
     ${CMAKE_CURRENT_SOURCE_DIR}/include/projectile/LaserBeam.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/projectile/LaserBeam.cpp
 )

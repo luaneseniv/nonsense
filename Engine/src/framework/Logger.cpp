@@ -14,6 +14,7 @@ Logger& Logger::Get()
 
 void Logger::Init(const std::string& filename)
 {
+#ifdef DEVELOPMENT_BUILD
     std::lock_guard<std::mutex> lock(mMutex);
     if (mInitialized) return;
 
@@ -22,10 +23,13 @@ void Logger::Init(const std::string& filename)
     {
         mInitialized = true;
     }
+#endif
 }
 
 void Logger::Log(const char* format, ...)
 {
+
+#ifdef DEVELOPMENT_BUILD
     std::lock_guard<std::mutex> lock(mMutex);
 
     // timestamp
@@ -37,22 +41,25 @@ void Logger::Log(const char* format, ...)
     va_list args;
     va_start(args, format);
 
+
     // write to file
     if (mFile)
     {
-        fprintf(mFile, "[%s] ", timebuf);
+        fprintf(mFile, "[%s] - ", timebuf);
         vfprintf(mFile, format, args);
         fprintf(mFile, "\n");
         fflush(mFile);
     }
 
     // write to stdout
-    printf("[%s] ", timebuf);
+    printf("[%s] - ", timebuf);
     vprintf(format, args);
     printf("\n");
     fflush(stdout);
 
     va_end(args);
+
+#endif
 }
 
 Logger::Logger()

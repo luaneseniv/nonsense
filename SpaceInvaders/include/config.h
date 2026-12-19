@@ -6,7 +6,7 @@ std::string GetContentDirectory()
 #ifdef SHIPPING_BUILD
     return "content/";
 #else
-    return "L:/_Projects/_Eseniv/nonsense/SpaceInvaders/content/";
+    return "L:/_Projects/_Eseniv/Games/nonsense/SpaceInvaders/content/";
 #endif
 }
 

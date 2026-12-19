@@ -26,10 +26,3 @@ set(ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/${GAME_TARGET_NAME}/$<CONFIG>)
 
 add_subdirectory(Engine)
 add_subdirectory(SpaceInvaders)
-
-
-
-
-
-
-	

@@ -25,6 +25,9 @@ private:
     sf::Vector2f mMovementInput;
     TUniquePtr<UWeaponComponent> mWeaponComponent;
 
+public:
+    UWeaponComponent* GetWeaponComponent() const { return mWeaponComponent.get(); }
+
 };
 
 } // namespace Nonsense

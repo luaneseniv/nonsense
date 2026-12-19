@@ -1,4 +1,5 @@
 #include "projectile/Projectile.h"
+#include "projectile/ProjectileData.h"
 
 
 namespace Nonsense
@@ -17,8 +18,16 @@ void AProjectile::Tick(float deltaTime)
 {
     AActor::Tick(deltaTime);
 
-    Move(deltaTime);
+    Launch(deltaTime);
 
+}
+
+void AProjectile::UpdateProjectileData(const FProjectileData &data)
+{
+    SetActorLocation(data.location);
+    SetActorRotation(data.angle);
+    SetSpeed(data.speed);
+    SetDamage(data.damage);
 }
 
 void AProjectile::BeginPlay()
@@ -27,7 +36,7 @@ void AProjectile::BeginPlay()
     SetEnablePhysics(true, true);
 }
 
-void AProjectile::Move(float deltaTime)
+void AProjectile::Launch(float deltaTime)
 {
     AddActorLocationOffset(GetActorForwardVector() * mSpeed * deltaTime);
 }

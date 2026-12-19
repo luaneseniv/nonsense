@@ -55,6 +55,14 @@ namespace Nonsense
         return inVec;
     }
 
+    template <typename T>
+    T Clamp (T x, T min, T max)
+    {
+        if (x < min) return min;
+        if (x > max) return max;
+        return x;
+    }
+
     //////////////// Converter ////////////////////
     
     // Convert to SFML Vector2f

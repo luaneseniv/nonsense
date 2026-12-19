@@ -1,24 +1,22 @@
 #pragma once
 #include <SFML/System.hpp>
 
-#include "component/weapon/WeaponComponent.h"
+#include "component/WeaponComponent.h"
 
 namespace Nonsense
 {
 class ULaserComponent : public UWeaponComponent
 {
 public:
-    ULaserComponent(AActor* owner, float attackRate = 0.1f );
-    
-    virtual bool CanAttack() const override;
-    virtual bool IsOnCooldown() const override;
+    ULaserComponent(AActor* owner, float fireRate = 0.1f );
+
 
 private:
-    virtual void AttackImpl() override;
+    virtual void FireImpl() override;
 
 private:
     sf::Clock mCooldownClock;
-    float mAttackRate;
+    float mFireRate;
 
 };
 

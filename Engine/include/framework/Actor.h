@@ -11,13 +11,22 @@ namespace Nonsense
     
 class UWorld;
 
+struct FSensorBound
+{
+    FSensorBound() : offset(sf::Vector2f{}), radius(45.0f) {}
+    FSensorBound(sf::Vector2f offsetAmount, float radius) : offset(offsetAmount), radius(radius) {}
+
+    sf::Vector2f offset;
+    float radius;
+};
+
 class AActor : public UObject
 {
 public:
     AActor(UWorld* owningWorld, const FString& texturePath = "");
     virtual ~AActor();
     virtual void Destroy() override;
-    
+
     virtual void Tick(float deltaTime);
 
     // These functions are called from World class
@@ -49,6 +58,7 @@ private: // Variables
     TSharedPtr<sf::Texture> mTexture;
     sf::Sprite mSprite;
     
+    FSensorBound mSensorBound;
     TArray<b2ShapeId> mShapeIds;
 
     bool mHasBeganPlay;
@@ -62,16 +72,15 @@ public: // Getters Setters
     sf::Vector2f GetActorRightVector() const;
     sf::FloatRect GetActorBound() const;
     sf::Vector2f GetActorPivot() const;
-    float GetActorRadius() const { return GetActorBound().size.x * 0.25f; }
+    float GetActorRadius() const { return GetActorBound().size.x; }
+    FSensorBound GetSensorBound() const { return mSensorBound; }
 
     void SetTexture(const FString& texturePath);
     void SetActorLocation(const sf::Vector2f& newLocation);
     void SetActorRotation(float newRotation);
     void AddActorLocationOffset(const sf::Vector2f& deltaLocation);
     void AddActorRotationOffset(float deltaRotation);
-
-
-
+    void SetSensorBound(const sf::Vector2f& offset, float radius);
 };
 
 

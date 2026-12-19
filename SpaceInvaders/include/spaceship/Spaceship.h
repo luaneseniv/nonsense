@@ -12,12 +12,13 @@ public:
     virtual void Tick(float deltaTime) override;
     
     virtual void Attack();
-    
+
 protected:
     virtual void BeginPlay() override;
     
 private:
     sf::Vector2f mVelocity;
+    // Struct Sockets??? limit to 5 socket points?
     float mSpeed;
 
 public: // getters setters
