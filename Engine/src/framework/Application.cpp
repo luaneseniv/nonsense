@@ -11,7 +11,7 @@ Application::Application(unsigned int windowWidth, unsigned int windowHeight,con
         mTargetFrameRate{60.0f},
         mTickClock{},
         mCurrentWorld{nullptr},
-        mCleanCycleIterval{5.0f},
+        mCleanCycleIterval{15.0f},
         mCleanCycleClock{},
         // test
         mFpsText{mFont},
