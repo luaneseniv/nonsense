@@ -69,6 +69,9 @@ using FString = std::string;
 		Nonsense::Logger::Get().Log(Message, ##__VA_ARGS__); \
 	} while(0)
 
-
+#define assertf(condition, message) \
+	do { \
+		assert(condition && message); \
+	} while(0)
 
 } // namespace Nonsense
