@@ -13,7 +13,9 @@ enum class EWeaponType
     Laser,
     MiniGun,
     Missle,
-    Plasma
+    Plasma,
+
+    All
 };
 
 struct FProjectileSpawnData // only Position and rotation
@@ -51,23 +53,23 @@ public:
     FWeaponData(EWeaponType weaponType, float fireRate)
         : mWeaponType{weaponType}
         , mFireRate{fireRate}
+        , mMaxLevel{0}
     {}
     
     void UpdateWeaponLevelDataMap(TMap<unsigned int, FWeaponLevelData>&& weaponLevelDataMap)
     {
         assertf(weaponLevelDataMap.size() > 0, "Input weaponLevelDataMap is empty!");
         mWeaponLevelDataMap = weaponLevelDataMap;
+        mMaxLevel = weaponLevelDataMap.size();
     }
     
-    int GetNumWeaponData() const
+    unsigned int GetMaxWeaponLevel() const
     {
-        return mWeaponLevelDataMap.size();
+        return mMaxLevel;
     }
     
     const FWeaponLevelData& GetWeaponDataByLevel(unsigned int level) const
     {
-        assertf(mWeaponLevelDataMap.size() > 0, "WeaponData is not constructed! Try to call ConstructWeaponData() first.");
-
         // already guaranteed at WeaponComponent::IsValidWeaponData()
         return mWeaponLevelDataMap.at(level);
     }
@@ -75,8 +77,9 @@ public:
 public:
     EWeaponType mWeaponType;
     float mFireRate; //per second
-
+    
 private:
+    unsigned int mMaxLevel;
     TMap<unsigned int, FWeaponLevelData> mWeaponLevelDataMap;
 };
 

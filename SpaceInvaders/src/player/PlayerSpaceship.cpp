@@ -1,26 +1,24 @@
 #include "player/PlayerSpaceship.h"
 #include "framework/World.h"
-#include "component/weapon/LaserComponent.h"
-
+#include "component/WeaponComponent.h"
 
 namespace Nonsense
 {
 APlayerSpaceship::APlayerSpaceship(UWorld* owningWorld, const FString& texturePath)
     : ASpaceship{owningWorld, texturePath}
     , mMovementInput{}
-    , mWeaponComponent{ MakeUniquePtr<ULaserComponent>(this, EWeaponType::Laser) }
+    , mWeaponComponent{ MakeUniquePtr<UWeaponComponent>(this, EWeaponType::Laser) }
 {
     SetSensorBound(sf::Vector2f{-15.0f, 0.0f}, 45.0f);
 }
 
 APlayerSpaceship::~APlayerSpaceship()
 {
-
+    
 }
 
 void APlayerSpaceship::Tick(float deltaTime)
 {
-    
     // Movement updating will be happened in the base class
     ASpaceship::Tick(deltaTime);
 

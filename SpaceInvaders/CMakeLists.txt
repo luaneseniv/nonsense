@@ -14,8 +14,6 @@ add_executable(${GAME_TARGET_NAME}
 
     ${CMAKE_CURRENT_SOURCE_DIR}/include/component/WeaponComponent.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/component/WeaponComponent.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/component/weapon/LaserComponent.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/component/weapon/LaserComponent.cpp
 
     ${CMAKE_CURRENT_SOURCE_DIR}/include/projectile/ProjectileData.h
     ${CMAKE_CURRENT_SOURCE_DIR}/include/projectile/Projectile.h

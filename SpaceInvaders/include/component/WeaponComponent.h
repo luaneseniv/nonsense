@@ -14,7 +14,7 @@ class AActor;
 class UWeaponComponent
 {
 public:
-    UWeaponComponent(AActor* owner, EWeaponType weaponType, float fireRate);
+    UWeaponComponent(AActor* owner, EWeaponType weaponType, float fireRate = 0.2f);
 
     virtual void ConstructWeaponData();
 
@@ -32,18 +32,17 @@ protected:
     
 private:
     AActor* mOwner;
-    unsigned int mLevel;
-    unsigned int mMaxLevel;
+    unsigned int mCurrentLevel;
 
     sf::Clock mCooldownClock;
 
 public:
     AActor* GetOwner() const { return mOwner; }
-    unsigned int GetWeaponLevel() const { return mLevel; }
+    unsigned int GetCurrentWeaponLevel() const { return mCurrentLevel; }
 
 // ===================== DEBUG =====================
 public: 
-    virtual void Debug_ForceWeaponLevel() = 0;
+    virtual void Debug_ForceWeaponLevel();
 };
 
 } // namespace Nonsense
