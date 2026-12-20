@@ -7,9 +7,9 @@
 namespace Nonsense
 {
 APlayerSpaceship::APlayerSpaceship(UWorld* owningWorld, const FString& texturePath)
-    : ASpaceship{owningWorld, texturePath},
-    mMovementInput{},
-    mWeaponComponent{ MakeUniquePtr<ULaserComponent>(this) }
+    : ASpaceship{owningWorld, texturePath}
+    , mMovementInput{}
+    , mWeaponComponent{ MakeUniquePtr<ULaserComponent>(this) }
 {
     SetSensorBound(sf::Vector2f{-15.0f, 0.0f}, 45.0f);
 }

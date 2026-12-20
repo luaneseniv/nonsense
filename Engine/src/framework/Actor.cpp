@@ -12,14 +12,14 @@ namespace Nonsense
 {
 
 AActor::AActor(UWorld* owningWorld, const FString& texturePath)
-    : mOwningWorld{owningWorld},
-    mHasBeganPlay{false},
-    mPhysicsBody{b2_nullBodyId},
-    mPhysicsEnabled{false},
-    mTexture{AssetManager::Get().GetPlaceHolderTexture()},
-    mSprite{*mTexture},
-    mSensorBound{},
-    mShapeIds{}
+    : mOwningWorld{owningWorld}
+    , mHasBeganPlay{false}
+    , mPhysicsBody{b2_nullBodyId}
+    , mPhysicsEnabled{false}
+    , mTexture{AssetManager::Get().GetPlaceHolderTexture()}
+    , mSprite{*mTexture}
+    , mSensorBound{}
+    , mShapeIds{}
 {
     SetTexture(texturePath);
 }

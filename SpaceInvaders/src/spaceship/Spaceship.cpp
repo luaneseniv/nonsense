@@ -4,9 +4,9 @@ namespace Nonsense
 {
 
 ASpaceship::ASpaceship(UWorld *owningWorld, const FString& texturePath)
-    : AActor{owningWorld, texturePath},
-    mVelocity{},
-    mSpeed{200.0f}
+    : AActor{owningWorld, texturePath}
+    , mVelocity{}
+    , mSpeed{200.0f}
 {
     SetActorRotation(-90.0f);
 }

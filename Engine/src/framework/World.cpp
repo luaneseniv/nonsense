@@ -6,10 +6,10 @@ namespace Nonsense
 {
 
 UWorld::UWorld(Application* owningApp)
-    :mOwningApp{owningApp},
-    mBeganPlay{false},
-    mActors{},
-    mPendingActors{}
+    :mOwningApp{owningApp}
+    , mBeganPlay{false}
+    , mActors{}
+    , mPendingActors{}
 {}
 
 UWorld::~UWorld()

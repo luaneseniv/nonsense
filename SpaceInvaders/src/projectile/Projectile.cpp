@@ -5,11 +5,11 @@
 namespace Nonsense
 {
 
-AProjectile::AProjectile(UWorld* owingWorld, AActor* owner, const FString& texturePath, float speed, float damage)
-    : AActor{owingWorld, texturePath},
-    mOwner{owner},
-    mSpeed{speed},
-    mDamage{damage}
+AProjectile::AProjectile(UWorld* owingWorld, AActor* owner, const FString& texturePath)
+    : AActor{owingWorld, texturePath}
+    , mOwner{owner}
+    , mSpeed{0.0f}
+    , mDamage{0.0f}
 {
 
 }
@@ -24,10 +24,10 @@ void AProjectile::Tick(float deltaTime)
 
 void AProjectile::UpdateProjectileData(const FProjectileData &data)
 {
-    SetActorLocation(data.location);
-    SetActorRotation(data.angle);
-    SetSpeed(data.speed);
-    SetDamage(data.damage);
+    SetActorLocation(data.mPosition);
+    SetActorRotation(data.mAngle);
+    SetSpeed(data.mSpeed);
+    SetDamage(data.mDamage);
 }
 
 void AProjectile::BeginPlay()

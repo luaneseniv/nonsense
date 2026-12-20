@@ -7,12 +7,12 @@ namespace Nonsense
 {
 
 Application::Application(unsigned int windowWidth, unsigned int windowHeight,const FString& title, std::uint32_t style)
-    :   mWindow{sf::VideoMode({windowWidth, windowHeight}), title, style},
-        mTargetFrameRate{60.0f},
-        mTickClock{},
-        mCurrentWorld{nullptr},
-        mCleanCycleIterval{15.0f},
-        mCleanCycleClock{}
+    : mWindow{sf::VideoMode({windowWidth, windowHeight}), title, style},
+    , mTargetFrameRate{60.0f}
+    , mTickClock{}
+    , mCurrentWorld{nullptr}
+    , mCleanCycleIterval{15.0f}
+    , mCleanCycleClock{}
 {
     // init the logger
 #ifdef LOG_FILE_PATH
