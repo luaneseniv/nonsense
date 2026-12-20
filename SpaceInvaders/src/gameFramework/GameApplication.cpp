@@ -1,7 +1,7 @@
 #include "gameFramework/GameApplication.h"
 #include "framework/AssetManager.h"
 #include "framework/World.h"
-#include "player/playerSpaceship.h"
+#include "player/PlayerSpaceship.h"
 
 #include "config.h"
 //#include "framework/Core.h"
