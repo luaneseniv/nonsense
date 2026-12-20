@@ -1,5 +1,4 @@
 #include "player/PlayerSpaceship.h"
-#include "framework/MathUtility.h"
 #include "framework/World.h"
 #include "component/weapon/LaserComponent.h"
 
@@ -9,7 +8,7 @@ namespace Nonsense
 APlayerSpaceship::APlayerSpaceship(UWorld* owningWorld, const FString& texturePath)
     : ASpaceship{owningWorld, texturePath}
     , mMovementInput{}
-    , mWeaponComponent{ MakeUniquePtr<ULaserComponent>(this) }
+    , mWeaponComponent{ MakeUniquePtr<ULaserComponent>(this, EWeaponType::Laser) }
 {
     SetSensorBound(sf::Vector2f{-15.0f, 0.0f}, 45.0f);
 }
@@ -27,6 +26,9 @@ void APlayerSpaceship::Tick(float deltaTime)
 
     HandleInput();
     ConsumeInput();
+
+    if (mWeaponComponent)
+        mWeaponComponent->Debug_ForceWeaponLevel();
 }
 
 void APlayerSpaceship::HandleInput()
@@ -101,6 +103,18 @@ void APlayerSpaceship::Attack()
     {
         mWeaponComponent->Fire();
     }
+}
+
+UWeaponComponent& APlayerSpaceship::GetWeaponComponent()
+{
+    assertf(mWeaponComponent, "WeaponComponent is not valid!");
+    return *mWeaponComponent.get();
+}
+
+const UWeaponComponent& APlayerSpaceship::GetWeaponComponent() const
+{
+    assertf(mWeaponComponent, "WeaponComponent is not valid!");
+    return *mWeaponComponent.get();
 }
 
 } // namespace Nonsense

@@ -18,35 +18,66 @@ enum class EWeaponType
 
 struct FProjectileSpawnData // only Position and rotation
 {
-    sf::Vector2f offset;
-    float angleOffset;
+    FProjectileSpawnData()
+        : mPositionOffset{0.0f, 0.0f}
+        , mAngleOffset{0.0f}
+    {}
+
+    FProjectileSpawnData(sf::Vector2f positionOffset, float angleOffset)
+        : mPositionOffset{positionOffset}
+        , mAngleOffset{angleOffset}
+    {}
+
+    sf::Vector2f mPositionOffset;
+    float mAngleOffset;
 };
 
 struct FWeaponLevelData
 {
-    TArray<FProjectileSpawnData> spawnPoints;
-    float speed;
-    float damage;
+    FWeaponLevelData(TArray<FProjectileSpawnData> spawnPoints, float speed, float damage)
+        : mSpawnPoints{spawnPoints}
+        , mSpeed{speed}
+        , mDamage{damage}
+    {}
+
+    TArray<FProjectileSpawnData> mSpawnPoints;
+    float mSpeed;
+    float mDamage;
 };
 
 struct FWeaponData
 {
-    EWeaponType type;
-    float fireRate;
-    TArray<FWeaponLevelData> levels;
-
-    const FWeaponLevelData& GetWeaponDataByLevel(int level) const
+public:
+    FWeaponData(EWeaponType weaponType, float fireRate)
+        : mWeaponType{weaponType}
+        , mFireRate{fireRate}
+    {}
+    
+    void UpdateWeaponLevelDataMap(TMap<unsigned int, FWeaponLevelData>&& weaponLevelDataMap)
     {
-        if (levels.empty())
-        {
-            static FWeaponLevelData emptyData{};
-            return emptyData;
-        }
-
-        int index = Clamp(level, 0, (int)levels.size());
-
-        return levels[index];
+        assertf(weaponLevelDataMap.size() > 0, "Input weaponLevelDataMap is empty!");
+        mWeaponLevelDataMap = weaponLevelDataMap;
     }
+    
+    int GetNumWeaponData() const
+    {
+        return mWeaponLevelDataMap.size();
+    }
+    
+    const FWeaponLevelData& GetWeaponDataByLevel(unsigned int level) const
+    {
+        assertf(mWeaponLevelDataMap.size() > 0, "WeaponData is not constructed! Try to call ConstructWeaponData() first.");
+
+        // already guaranteed at WeaponComponent::IsValidWeaponData()
+        return mWeaponLevelDataMap.at(level);
+    }
+
+public:
+    EWeaponType mWeaponType;
+    float mFireRate; //per second
+
+private:
+    TMap<unsigned int, FWeaponLevelData> mWeaponLevelDataMap;
 };
 
 

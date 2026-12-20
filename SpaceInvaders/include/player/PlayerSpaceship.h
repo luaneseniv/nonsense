@@ -5,15 +5,14 @@ namespace Nonsense
 {
 class UWeaponComponent;
 
-class APlayerSpaceship : public ASpaceship
+class APlayerSpaceship final : public ASpaceship
 {
 public:
     APlayerSpaceship(UWorld* owningWorld, const FString& texturePath = "SpaceShips/T_SpaceShip_v1.png");
-    virtual ~APlayerSpaceship();
+    ~APlayerSpaceship();
 
-    virtual void Tick(float deltaTime) override;
-
-    virtual void Attack() override;
+    void Tick(float deltaTime) override;
+    void Attack() override;
 
 private:
     void HandleInput();
@@ -26,7 +25,8 @@ private:
     TUniquePtr<UWeaponComponent> mWeaponComponent;
 
 public:
-    UWeaponComponent* GetWeaponComponent() const { return mWeaponComponent.get(); }
+    UWeaponComponent& GetWeaponComponent();
+    const UWeaponComponent& GetWeaponComponent() const;
 
 };
 

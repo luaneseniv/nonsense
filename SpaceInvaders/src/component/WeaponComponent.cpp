@@ -1,18 +1,17 @@
 #include "component/WeaponComponent.h"
 
-#include "projectile/LaserBeam.h"
-#include "framework/World.h"
 
 namespace Nonsense
 {
 
-UWeaponComponent::UWeaponComponent(AActor *owner)
+UWeaponComponent::UWeaponComponent(AActor *owner, EWeaponType weaponType, float fireRate)
     : mOwner{owner}
     , mCooldownClock{}
-    , mFireRate{0.1f}
-    , mWeaponLevel{1}
+    , mLevel{1}
+    , mMaxLevel{5}
+    , mWeaponData{ FWeaponData(weaponType, fireRate) }
 {
-
+    
 }
 
 void UWeaponComponent::Fire()

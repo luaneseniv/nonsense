@@ -8,16 +8,16 @@ namespace Nonsense
 class ULaserComponent : public UWeaponComponent
 {
 public:
-    ULaserComponent(AActor* owner, float fireRate = 0.1f );
+    ULaserComponent(AActor* owner, EWeaponType weaponType, float fireRate = 0.3f );
 
+    virtual void ConstructWeaponData() override;
 
 private:
     virtual void FireImpl() override;
+    unsigned int weaponLevel = 1;
 
-private:
-    sf::Clock mCooldownClock;
-    float mFireRate;
-
+public: 
+    void Debug_ForceWeaponLevel() override;
 };
 
 } // namespace Nonsense
