@@ -11,7 +11,7 @@ struct FProjectileData;
 class AProjectile : public AActor
 {
 public:
-    AProjectile(UWorld* owingWorld, AActor* owner, const FString& texturePath = "", float speed = 100.0f, float damage = 1.0f);
+    AProjectile(UWorld* owingWorld, AActor* owner, const FString& texturePath = "");
 
     virtual void Tick(float deltaTime) override;
     void UpdateProjectileData(const FProjectileData& data);
