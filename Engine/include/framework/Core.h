@@ -71,7 +71,7 @@ using FString = std::string;
 
 #define assertf(condition, message) \
 	do { \
-		assert(condition && message); \
+		assert(condition && #message); \
 	} while(0)
 
 } // namespace Nonsense
