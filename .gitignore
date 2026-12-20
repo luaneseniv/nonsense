@@ -2,3 +2,6 @@ build/
 .vscode/
 doc/
 _deps/
+
+# auto-gen config file
+SpaceInvaders/include/config.h
