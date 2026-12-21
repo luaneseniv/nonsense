@@ -19,7 +19,6 @@ AActor::AActor(UWorld* owningWorld, const FString& texturePath)
     , mTexture{AssetManager::Get().GetPlaceHolderTexture()}
     , mSprite{*mTexture}
     , mSensorBound{}
-    , mShapeIds{}
 {
     SetTexture(texturePath);
 }
@@ -102,7 +101,7 @@ void AActor::Render(sf::RenderWindow& window)
 
     window.draw(mSprite);
     
-    Debug_DrawCollider();
+    Debug_DrawColliders(window);
 }
 
 bool AActor::IsActorOutOfWindow() const
@@ -192,12 +191,12 @@ void AActor::UpdatePhysicsBodyTransform()
 
 void AActor::OnActorBeginOverlap(AActor *other)
 {
-    NS_LOG("overlapped");
+    NS_LOG("Actor Begin overlapped");
 }
 
 void AActor::OnActorEndOverlap(AActor *other)
 {
-    NS_LOG("End overlapped");
+    NS_LOG("Actor End overlapped");
 }
 
 #pragma region GET-SET
@@ -256,21 +255,21 @@ sf::Vector2f AActor::GetActorPivot() const
 
 
 #pragma region DEBUG
-void AActor::Debug_DrawCollider() const
+void AActor::Debug_DrawColliders(sf::RenderWindow& window)
 {
     const int shapeCount = b2Body_GetShapeCount(mPhysicsBody);
     
     if (shapeCount > 0)
     {
+        b2ShapeId shapeIds[shapeCount];
+
         for (int i = 0; i < shapeCount; ++i)
         {
             const b2Transform bodyTransform = b2Body_GetTransform(mPhysicsBody);
     
-            mShapeIds.resize(shapeCount);
+            b2Body_GetShapes(mPhysicsBody, shapeIds, shapeCount);
     
-            b2Body_GetShapes(mPhysicsBody, mShapeIds.data(), shapeCount);
-    
-            const b2Circle circle = b2Shape_GetCircle(mShapeIds[i]);
+            const b2Circle circle = b2Shape_GetCircle(shapeIds[i]);
             const b2Vec2 pos = b2TransformPoint(bodyTransform, circle.center);
             const float radius = circle.radius;
     

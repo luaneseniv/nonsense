@@ -58,7 +58,7 @@ public:
     
     void UpdateWeaponLevelDataMap(TMap<unsigned int, FWeaponLevelData>&& inWeaponLevelDataMap)
     {
-        assertf(weaponLevelDataMap.size() > 0, "Input weaponLevelDataMap is empty!");
+        assertf(inWeaponLevelDataMap.size() > 0, "Input weaponLevelDataMap is empty!");
         weaponLevelDataMap = inWeaponLevelDataMap;
         maxLevel = weaponLevelDataMap.size();
     }

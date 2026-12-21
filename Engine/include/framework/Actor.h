@@ -59,7 +59,6 @@ private: // Variables
     sf::Sprite mSprite;
     
     FSensorBound mSensorBound;
-    TArray<b2ShapeId> mShapeIds;
 
     bool mHasBeganPlay;
     bool mPhysicsEnabled;
@@ -81,10 +80,11 @@ public: // Getters Setters
     void AddActorLocationOffset(const sf::Vector2f& deltaLocation);
     void AddActorRotationOffset(float deltaRotation);
     void SetSensorBound(const sf::Vector2f& offset, float radius);
-};
 
 // ===================== DEBUG =====================
 public:
-    void Debug_DrawCollider() const;
+    void Debug_DrawColliders(sf::RenderWindow& window);
+};
+
 
 } // namespace nonsense
