@@ -23,7 +23,7 @@ UWeaponComponent::UWeaponComponent(AActor *owner, EWeaponType weaponType, float 
 void UWeaponComponent::ConstructWeaponData()
 {
     // hardcore the values. TODO: build from config file
-    TMap<unsigned int, FWeaponLevelData> weaponLevelDataMap
+    TMap<uint32, FWeaponLevelData> weaponLevelDataMap
     {
         {
             1, //level
@@ -127,7 +127,7 @@ void UWeaponComponent::LevelUp(EWeaponType weaponType)
 {
     if (weaponType == EWeaponType::All || weaponType == mWeaponData.weaponType)
     {
-        mCurrentLevel = Clamp<unsigned int>(mCurrentLevel++, 1, mWeaponData.GetMaxWeaponLevel());
+        mCurrentLevel = Clamp<uint32>(mCurrentLevel++, 1, mWeaponData.GetMaxWeaponLevel());
     }
 }
 

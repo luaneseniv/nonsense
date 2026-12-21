@@ -10,7 +10,7 @@ class UWorld;
 class Application
 {
 public:
-    Application(unsigned int windowWidth, unsigned int windowHeight,const FString& title, std::uint32_t style);
+    Application(uint32 windowWidth, uint32 windowHeight,const FString& title, std::uint32_t style);
     ~Application();
     void Run();
 
