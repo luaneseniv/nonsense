@@ -31,36 +31,38 @@ void PhysicsSystem::Tick(float deltaTime)
 
 b2BodyId PhysicsSystem::AddListener(AActor *listener, bool isBullet)
 {
-    if (!listener || listener->IsPendingDestroy()) return b2_nullBodyId;
+    if (!listener || listener->IsPendingDestroy())
+    {
+        return b2_nullBodyId;
+    }
 
-    b2Vec2 listenerLocation = ToB2Vector2(listener->GetActorLocation());
-    ScaleVector(listenerLocation, GetPhysicsScale());
-
+    // box2d uses meter
+    b2Vec2 listenerLocation = ToMeters(listener->GetActorLocation());
 
     // inits the body definition for the listener
-    b2BodyDef bodyDef = b2DefaultBodyDef();
-    bodyDef.type = b2_dynamicBody;
-    bodyDef.userData = reinterpret_cast<void*>(listener);
-    bodyDef.isBullet = isBullet;
-    bodyDef.position = listenerLocation;
-    bodyDef.rotation = b2MakeRot(Deg2Rad(listener->GetActorRotation()));
+    b2BodyDef bodyDef   = b2DefaultBodyDef();
+    bodyDef.type        = b2_dynamicBody;
+    bodyDef.userData    = reinterpret_cast<void*>(listener);
+    bodyDef.isBullet    = isBullet;
+    bodyDef.position    = listenerLocation;
+    bodyDef.rotation    = b2MakeRot(Deg2Rad(listener->GetActorRotation()));
+
     // Creates body ID from the body
     b2BodyId bodyId = b2CreateBody(mPhysicsWorldId, &bodyDef);
 
     // Creates circle collider shape
-    // float radius = listener->GetActorRadius() * GetPhysicsScale();
+    // float radius = ToMeters(listener->GetActorRadius());
     FSensorBound sensorBound = listener->GetSensorBound();
     b2Circle circle;
-    circle.center = ToB2Vector2(sensorBound.offset);
-    ScaleVector(circle.center, GetPhysicsScale());
-    circle.radius = sensorBound.radius * GetPhysicsScale();
+    circle.center = ToMeters(sensorBound.offset);
+    circle.radius = ToMeters(sensorBound.radius);
 
     
     // Shape definitions
-    b2ShapeDef shapeDef = b2DefaultShapeDef();
-    shapeDef.density = 1.0f;
-    shapeDef.material.friction = 0.3f;
-    shapeDef.isSensor = true;
+    b2ShapeDef shapeDef         = b2DefaultShapeDef();
+    shapeDef.density            = 1.0f;
+    shapeDef.material.friction  = 0.3f;
+    shapeDef.isSensor           = true;
     shapeDef.enableSensorEvents = true;
     
     b2ShapeId shapeId = b2CreateCircleShape(bodyId, &shapeDef, &circle);
@@ -128,11 +130,10 @@ void PhysicsSystem::OnEndOverlapEvents(const b2SensorEvents& sensorEvents)
 }
 
 PhysicsSystem::PhysicsSystem()
-    : mPhysicsWorldId{b2_nullWorldId},
-      mPhysicsScale{0.01f}, // converts m to cm
-      mSubSteps{4},         // initial sub-step = 4 regarding the documentation
-      mPendingRemoveListeners{},
-      mDebugDraw{}
+    : mPhysicsWorldId{b2_nullWorldId}
+    , mSubSteps{4}         // initial sub-step = 4 regarding the documentation
+    , mPendingRemoveListeners{}
+    , mDebugDraw{}
 {
     CreateWorld();
 }

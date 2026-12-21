@@ -3,11 +3,11 @@
 #include <box2d/math_functions.h>
 
 
-
 namespace Nonsense
 {
-
-    const double PI = 3.14159265359;
+    constexpr float PIXELS_PER_METER = 100.0f; // 1 unit of box2d = 100 units of sfml
+    constexpr float SIZEOF_PIXEL = 1.0f / PIXELS_PER_METER;
+    constexpr float PI = 3.14159265359f;
 
     inline float Deg2Rad(float degrees)
     {
@@ -17,6 +17,28 @@ namespace Nonsense
     inline float Rad2Deg(float radians)
     {
         return radians * (180.0f / PI);
+    }
+    
+    inline float ToPixels(float meters)
+    {
+        return meters * PIXELS_PER_METER;
+    }
+
+    inline float ToMeters(float pixels)
+    {
+        return pixels * SIZEOF_PIXEL;
+    }
+    
+    // Convert to SFML Vector2f
+    inline sf::Vector2f ToPixels(const b2Vec2& metersVec)
+    {
+        return sf::Vector2f{ToPixels(metersVec.x), ToPixels(metersVec.y)};
+    }
+
+    // Convert to Box2D b2Vec2
+    inline b2Vec2 ToMeters(const sf::Vector2f& pixelsVec)
+    {
+        return b2Vec2{ToMeters(pixelsVec.x), ToMeters(pixelsVec.y)};
     }
 
     template <typename Vector2D>
@@ -61,22 +83,6 @@ namespace Nonsense
         if (x < min) return min;
         if (x > max) return max;
         return x;
-    }
-
-    //////////////// Converter ////////////////////
-    
-    // Convert to SFML Vector2f
-    template <typename T>
-    sf::Vector2f ToSfVector2(const T& inVec)
-    {
-        return {inVec.x, inVec.y};
-    }
-
-    // Convert to Box2D b2Vec2
-    template <typename T>
-    b2Vec2 ToB2Vector2(const T& inVec)
-    {
-        return {inVec.x, inVec.y};
     }
 
 } // namespace Nonsense

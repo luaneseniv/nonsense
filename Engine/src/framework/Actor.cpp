@@ -200,8 +200,7 @@ void AActor::UpdatePhysicsBodyTransform()
 {
     if (b2Body_IsValid(mPhysicsBody))
     {
-        b2Vec2 position = ToB2Vector2(GetActorLocation());
-        ScaleVector(position, PhysicsSystem::Get().GetPhysicsScale());
+        b2Vec2 position = ToMeters(GetActorLocation());
     
         b2Rot rotation = b2MakeRot(Deg2Rad(GetActorRotation()));
 

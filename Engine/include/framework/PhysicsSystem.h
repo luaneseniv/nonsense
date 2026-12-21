@@ -11,6 +11,7 @@ struct b2SensorEvents;
 
 namespace Nonsense
 {
+
 class AActor;
 
 class PhysicsSystem
@@ -30,12 +31,6 @@ public:
     void OnBeginOverlapEvents(const b2SensorEvents& sensorEvents);
     void OnEndOverlapEvents(const b2SensorEvents& sensorEvents);
 
-public:   // Temporary functions for debugging
-    void InitDebugDrawer(sf::RenderWindow& window);
-    static void DrawDebugCircle(b2Vec2 center, float radius, b2HexColor color, void* context);
-    void DrawDebug();
-
-
 private:
     PhysicsSystem();
     ~PhysicsSystem();
@@ -46,17 +41,19 @@ private:
 private:
     TArray<b2BodyId> mPendingRemoveListeners;
     b2WorldId mPhysicsWorldId;
-    float mPhysicsScale;
     int mSubSteps;
     
+public: // Getters
+    b2WorldId GetPhysicsWorld() const { return mPhysicsWorldId; }
+    
 
-private: // Temporary for Debugging
+private: // Temporary vars for Debugging
     b2DebugDraw mDebugDraw;
 
-public: // Getters
-    float GetPhysicsScale() const { return mPhysicsScale; }
-    b2WorldId GetPhysicsWorld() const { return mPhysicsWorldId; }
-
+public:   // Temporary functions for debugging
+    void InitDebugDrawer(sf::RenderWindow& window);
+    static void DrawDebugCircle(b2Vec2 center, float radius, b2HexColor color, void* context);
+    void DrawDebug();
 };
 
 } // namespace Nonsense
