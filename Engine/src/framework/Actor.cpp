@@ -102,29 +102,7 @@ void AActor::Render(sf::RenderWindow& window)
 
     window.draw(mSprite);
     
-    
-// Debug: Draw the collider shapes for all actors
-    const int shapeCount = b2Body_GetShapeCount(mPhysicsBody);
-    
-    if (shapeCount > 0)
-    {
-        for (int i = 0; i < shapeCount; ++i)
-        {
-            b2Transform bodyTransform = b2Body_GetTransform(mPhysicsBody);
-    
-            mShapeIds.resize(shapeCount);
-    
-            b2Body_GetShapes(mPhysicsBody, mShapeIds.data(), shapeCount);
-    
-            b2Circle circle = b2Shape_GetCircle(mShapeIds[i]);
-            b2Vec2 pos = b2TransformPoint(bodyTransform, circle.center);
-            float radius = circle.radius;
-    
-            PhysicsSystem::Get().DrawDebugCircle(pos, radius, b2_colorWhite, &window);
-        }
-    }
-
-// end debug
+    Debug_DrawCollider();
 }
 
 bool AActor::IsActorOutOfWindow() const
@@ -268,15 +246,39 @@ sf::Vector2f AActor::GetActorRightVector() const
 sf::FloatRect Nonsense::AActor::GetActorBound() const
 {
     return mSprite.getGlobalBounds();
-    
 }
 
 sf::Vector2f AActor::GetActorPivot() const
 {
     return mSprite.getOrigin();
 }
-
 #pragma endregion // GET_SET
+
+
+#pragma region DEBUG
+void AActor::Debug_DrawCollider() const
+{
+    const int shapeCount = b2Body_GetShapeCount(mPhysicsBody);
+    
+    if (shapeCount > 0)
+    {
+        for (int i = 0; i < shapeCount; ++i)
+        {
+            const b2Transform bodyTransform = b2Body_GetTransform(mPhysicsBody);
+    
+            mShapeIds.resize(shapeCount);
+    
+            b2Body_GetShapes(mPhysicsBody, mShapeIds.data(), shapeCount);
+    
+            const b2Circle circle = b2Shape_GetCircle(mShapeIds[i]);
+            const b2Vec2 pos = b2TransformPoint(bodyTransform, circle.center);
+            const float radius = circle.radius;
+    
+            PhysicsSystem::Get().Debug_DrawCircle(pos, radius, b2_colorWhite, &window);
+        }
+    }
+}
+#pragma endregion //DEBUG
 
 } // namespace Nonsene
 

@@ -83,5 +83,8 @@ public: // Getters Setters
     void SetSensorBound(const sf::Vector2f& offset, float radius);
 };
 
+// ===================== DEBUG =====================
+public:
+    void Debug_DrawCollider() const;
 
 } // namespace nonsense

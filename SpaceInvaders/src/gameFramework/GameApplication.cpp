@@ -22,7 +22,6 @@ GameApplication::GameApplication()
     AssetManager::Get().SetContentDirectory(GetContentDirectory());
     
 #ifdef DEVELOPMENT_BUILD
-    
     SetDrawDebug(sf::Font {GetContentDirectory() + "/fonts/JetBrainsMono-Medium.ttf"}, true);
 #endif //DEVELOPMENT_BUILD
 

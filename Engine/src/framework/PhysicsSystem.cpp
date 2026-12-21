@@ -133,7 +133,7 @@ PhysicsSystem::PhysicsSystem()
     : mPhysicsWorldId{b2_nullWorldId}
     , mSubSteps{4}         // initial sub-step = 4 regarding the documentation
     , mPendingRemoveListeners{}
-    , mDebugDraw{}
+    , Debug_mDraw{}
 {
     CreateWorld();
 }
@@ -174,17 +174,17 @@ void PhysicsSystem::ProcessPendingRemoveListeners()
     mPendingRemoveListeners.clear();
 }
 
-#pragma region Debug
-void PhysicsSystem::InitDebugDrawer(sf::RenderWindow &window)
+#pragma region DEBUG
+void PhysicsSystem::Debug_InitDrawer(sf::RenderWindow &window)
 {
-    mDebugDraw = b2DefaultDebugDraw();
-    mDebugDraw.drawShapes = true;
+    Debug_mDraw = b2DefaultDebugDraw();
+    Debug_mDraw.drawShapes = true;
 
-    mDebugDraw.DrawCircleFcn = DrawDebugCircle;
-    mDebugDraw.context = &window;
+    Debug_mDraw.DrawCircleFcn = Debug_DrawCircle;
+    Debug_mDraw.context = &window;
 }
 
-void PhysicsSystem::DrawDebugCircle(b2Vec2 center, float radius, b2HexColor color, void* context) 
+void PhysicsSystem::Debug_DrawCircle(b2Vec2 center, float radius, b2HexColor color, void* context) 
 {
     const auto window = static_cast<sf::RenderWindow*>(context);
 
@@ -200,10 +200,10 @@ void PhysicsSystem::DrawDebugCircle(b2Vec2 center, float radius, b2HexColor colo
     window->draw(circle);
 }
 
-void PhysicsSystem::DrawDebug()
+void PhysicsSystem::Debug_Draw()
 {
-    b2World_Draw(mPhysicsWorldId, &mDebugDraw);
+    b2World_Draw(mPhysicsWorldId, &Debug_mDraw);
 }
-#pragma endregion
+#pragma endregion //DEBUG
 
 } // namespace Nonsense

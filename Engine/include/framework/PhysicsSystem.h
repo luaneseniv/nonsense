@@ -46,14 +46,14 @@ private:
 public: // Getters
     b2WorldId GetPhysicsWorld() const { return mPhysicsWorldId; }
     
+// ===================== DEBUG =====================
+private: // for Debugging
+    b2DebugDraw Debug_mDraw;
 
-private: // Temporary vars for Debugging
-    b2DebugDraw mDebugDraw;
-
-public:   // Temporary functions for debugging
-    void InitDebugDrawer(sf::RenderWindow& window);
-    static void DrawDebugCircle(b2Vec2 center, float radius, b2HexColor color, void* context);
-    void DrawDebug();
+public:   // for debugging
+    void Debug_InitDrawer(sf::RenderWindow& window);
+    static void Debug_DrawCircle(b2Vec2 center, float radius, b2HexColor color, void* context);
+    void Debug_Draw();
 };
 
 } // namespace Nonsense

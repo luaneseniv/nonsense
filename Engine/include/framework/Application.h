@@ -43,6 +43,7 @@ public: // getters setters
 
     void SetTargetFramerate(float newFramerate);
 
+// ===================== DEBUG =====================
 #ifdef DEVELOPMENT_BUILD
 private:
     float accumulator = 0.0f;
@@ -54,7 +55,7 @@ private:
     TOptional<sf::Text> mFpsText;
     sf::Font mFont;
 
-    void ShowFPS();
+    void Debug_ShowFPS();
 
 public:
     void SetDrawDebug(const sf::Font& font, bool isEnabled = false) { mFont = font; mDrawDebug = isEnabled; }

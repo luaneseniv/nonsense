@@ -44,9 +44,7 @@ void Application::SetTargetFramerate(float newFramerate)
 
 void Application::Run()
 {
-    // Debug: initialize the shape drawer
-    PhysicsSystem::Get().InitDebugDrawer(mWindow);
-    // end Debug
+    PhysicsSystem::Get().Debug_InitDrawer(mWindow);
 
     mTickClock.restart();
     float targetDeltaTime = 1.0f / mTargetFrameRate;
@@ -141,10 +139,10 @@ void Application::Render()
 #ifdef DEVELOPMENT_BUILD
     if (mDrawDebug)
     {
-        ShowFPS();
+        Debug_ShowFPS();
 
         // Draw debug shapes
-        PhysicsSystem::Get().DrawDebug();
+        PhysicsSystem::Get().Debug_Draw();
     }
 #endif //DEVELOPMENT_BUILD
 
@@ -161,7 +159,8 @@ sf::Vector2u Application::GetWindowSize() const
 }
 
 #pragma region debug
-void Application::ShowFPS()
+#ifdef DEVELOPMENT_BUILD
+void Application::Debug_ShowFPS()
 {
     mFrameCount++;
 
@@ -185,6 +184,6 @@ void Application::ShowFPS()
     
     mWindow.draw(mFpsText.value());
 }
-
+#endif //DEVELOPMENT_BUILD
 #pragma endregion //debug
 } // namespace Nonsense
