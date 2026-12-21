@@ -21,66 +21,66 @@ enum class EWeaponType
 struct FProjectileSpawnData // only Position and rotation
 {
     FProjectileSpawnData()
-        : mPositionOffset{0.0f, 0.0f}
-        , mAngleOffset{0.0f}
+        : positionOffset{0.0f, 0.0f}
+        , angleOffset{0.0f}
     {}
 
-    FProjectileSpawnData(sf::Vector2f positionOffset, float angleOffset)
-        : mPositionOffset{positionOffset}
-        , mAngleOffset{angleOffset}
+    FProjectileSpawnData(sf::Vector2f inPositionOffset, float inAngleOffset)
+        : positionOffset{inPositionOffset}
+        , angleOffset{inAngleOffset}
     {}
 
-    sf::Vector2f mPositionOffset;
-    float mAngleOffset;
+    sf::Vector2f positionOffset;
+    float angleOffset;
 };
 
 struct FWeaponLevelData
 {
-    FWeaponLevelData(TArray<FProjectileSpawnData> spawnPoints, float speed, float damage)
-        : mSpawnPoints{spawnPoints}
-        , mSpeed{speed}
-        , mDamage{damage}
+    FWeaponLevelData(TArray<FProjectileSpawnData> inSpawnPoints, float inSpeed, float inDamage)
+        : spawnPoints{inSpawnPoints}
+        , speed{inSpeed}
+        , damage{inDamage}
     {}
 
-    TArray<FProjectileSpawnData> mSpawnPoints;
-    float mSpeed;
-    float mDamage;
+    TArray<FProjectileSpawnData> spawnPoints;
+    float speed;
+    float damage;
 };
 
 struct FWeaponData
 {
 public:
-    FWeaponData(EWeaponType weaponType, float fireRate)
-        : mWeaponType{weaponType}
-        , mFireRate{fireRate}
-        , mMaxLevel{0}
+    FWeaponData(EWeaponType inWeaponType, float inFireRate)
+        : weaponType{inWeaponType}
+        , fireRate{inFireRate}
+        , maxLevel{0}
     {}
     
-    void UpdateWeaponLevelDataMap(TMap<unsigned int, FWeaponLevelData>&& weaponLevelDataMap)
+    void UpdateWeaponLevelDataMap(TMap<unsigned int, FWeaponLevelData>&& inWeaponLevelDataMap)
     {
         assertf(weaponLevelDataMap.size() > 0, "Input weaponLevelDataMap is empty!");
-        mWeaponLevelDataMap = weaponLevelDataMap;
-        mMaxLevel = weaponLevelDataMap.size();
+        weaponLevelDataMap = inWeaponLevelDataMap;
+        maxLevel = weaponLevelDataMap.size();
     }
     
     unsigned int GetMaxWeaponLevel() const
     {
-        return mMaxLevel;
+        return maxLevel;
     }
     
-    const FWeaponLevelData& GetWeaponDataByLevel(unsigned int level) const
+    const FWeaponLevelData& GetWeaponDataByLevel(unsigned int inLevel) const
     {
         // already guaranteed at WeaponComponent::IsValidWeaponData()
-        return mWeaponLevelDataMap.at(level);
+        return weaponLevelDataMap.at(inLevel);
     }
 
 public:
-    EWeaponType mWeaponType;
-    float mFireRate; //per second
+    EWeaponType weaponType;
+    float fireRate; //per second
     
 private:
-    unsigned int mMaxLevel;
-    TMap<unsigned int, FWeaponLevelData> mWeaponLevelDataMap;
+    unsigned int maxLevel;
+    TMap<unsigned int, FWeaponLevelData> weaponLevelDataMap;
 };
 
 

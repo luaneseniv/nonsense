@@ -96,7 +96,7 @@ bool UWeaponComponent::CanFire() const
 
 bool UWeaponComponent::IsOnCooldown() const
 {
-    return mCooldownClock.getElapsedTime().asSeconds() < mWeaponData.mFireRate;
+    return mCooldownClock.getElapsedTime().asSeconds() < mWeaponData.fireRate;
 }
 
 void UWeaponComponent::FireImpl()
@@ -107,17 +107,17 @@ void UWeaponComponent::FireImpl()
     const sf::Vector2f playerPos = GetOwner()->GetActorLocation();
     
     // TODO: get projectile class from weapon type
-    for(const auto& spawnPoint : currentLevelData.mSpawnPoints)
+    for(const auto& spawnPoint : currentLevelData.spawnPoints)
     {
         // Spawn the projectile
         TWeakPtr<AProjectile> projectile = GetOwner()->GetCurrentWorld()->SpawnActor<ALaserBeam>(GetOwner());
 
         FProjectileData data;
         {
-            data.mPosition  = playerPos + spawnPoint.mPositionOffset;
-            data.mAngle     = spawnPoint.mAngleOffset;
-            data.mSpeed     = currentLevelData.mSpeed;
-            data.mDamage    = currentLevelData.mDamage;
+            data.position  = playerPos + spawnPoint.positionOffset;
+            data.angle     = spawnPoint.angleOffset;
+            data.speed     = currentLevelData.speed;
+            data.damage    = currentLevelData.damage;
         }
         projectile.lock()->UpdateProjectileData(data);
     }
@@ -125,7 +125,7 @@ void UWeaponComponent::FireImpl()
 
 void UWeaponComponent::LevelUp(EWeaponType weaponType)
 {
-    if (weaponType == EWeaponType::All || weaponType == mWeaponData.mWeaponType)
+    if (weaponType == EWeaponType::All || weaponType == mWeaponData.weaponType)
     {
         mCurrentLevel = Clamp<unsigned int>(mCurrentLevel++, 1, mWeaponData.GetMaxWeaponLevel());
     }

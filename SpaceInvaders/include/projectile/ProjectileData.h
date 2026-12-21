@@ -6,10 +6,10 @@ namespace Nonsense
 
 struct FProjectileData
 {
-    sf::Vector2f mPosition;
-    float mAngle;
-    float mSpeed;
-    float mDamage;
+    sf::Vector2f position;
+    float angle;
+    float speed;
+    float damage;
 };
 
 } // namespace Nonsense

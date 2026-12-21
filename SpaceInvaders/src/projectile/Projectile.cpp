@@ -24,10 +24,10 @@ void AProjectile::Tick(float deltaTime)
 
 void AProjectile::UpdateProjectileData(const FProjectileData &data)
 {
-    SetActorLocation(data.mPosition);
-    SetActorRotation(data.mAngle);
-    SetSpeed(data.mSpeed);
-    SetDamage(data.mDamage);
+    SetActorLocation(data.position);
+    SetActorRotation(data.angle);
+    SetSpeed(data.speed);
+    SetDamage(data.damage);
 }
 
 void AProjectile::BeginPlay()
