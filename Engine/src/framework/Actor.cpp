@@ -14,11 +14,14 @@ namespace Nonsense
 AActor::AActor(UWorld* owningWorld, const FString& texturePath)
     : mOwningWorld{owningWorld}
     , mHasBeganPlay{false}
+    , mActorName{NAME_NONE}
     , mPhysicsBody{b2_nullBodyId}
     , mPhysicsEnabled{false}
     , mTexture{AssetManager::Get().GetPlaceHolderTexture()}
     , mSprite{*mTexture}
     , mSensorBound{}
+    , mCollisionType{ECollisionType::NONE}
+    , mCollisionProfile(ECollisionType::NONE)
 {
     SetTexture(texturePath);
 }
@@ -189,14 +192,17 @@ void AActor::UpdatePhysicsBodyTransform()
 }
 #pragma endregion //PHYSICS
 
-void AActor::OnActorBeginOverlap(AActor *other)
+void AActor::OnActorBeginOverlap(AActor* other)
 {
-    NS_LOG("Actor Begin overlapped");
+    // NS_LOG("Actor Begin overlapped");
+    NS_LOG("Visitor %s Begin overlapped with this actor %s", other->GetActorName().c_str(), this->GetActorName().c_str());
+
 }
 
-void AActor::OnActorEndOverlap(AActor *other)
+void AActor::OnActorEndOverlap(AActor* other)
 {
-    NS_LOG("Actor End overlapped");
+    // NS_LOG("Actor End overlapped");
+    NS_LOG("Visitor %s End overlapped with this actor %s", other->GetActorName().c_str(), this->GetActorName().c_str());
 }
 
 #pragma region GET-SET

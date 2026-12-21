@@ -11,7 +11,7 @@ AProjectile::AProjectile(UWorld* owingWorld, AActor* owner, const FString& textu
     , mSpeed{0.0f}
     , mDamage{0.0f}
 {
-
+    SetActorName("Projectile");
 }
 
 void AProjectile::Tick(float deltaTime)
@@ -28,6 +28,8 @@ void AProjectile::UpdateProjectileData(const FProjectileData &data)
     SetActorRotation(data.angle);
     SetSpeed(data.speed);
     SetDamage(data.damage);
+    SetCollisionType(data.collisionType);
+    SetCollisionProfile(data.collisionProfile);
 }
 
 void AProjectile::BeginPlay()

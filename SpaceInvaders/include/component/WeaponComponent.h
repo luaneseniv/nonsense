@@ -32,13 +32,13 @@ protected:
     
 private:
     AActor* mOwner;
-    uint32 mCurrentLevel;
+    uint8 mCurrentLevel;
 
     sf::Clock mCooldownClock;
 
 public:
     AActor* GetOwner() const { return mOwner; }
-    uint32 GetCurrentWeaponLevel() const { return mCurrentLevel; }
+    uint8 GetCurrentWeaponLevel() const { return mCurrentLevel; }
 
 // ===================== DEBUG =====================
 public: 

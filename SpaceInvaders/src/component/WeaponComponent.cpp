@@ -23,7 +23,7 @@ UWeaponComponent::UWeaponComponent(AActor *owner, EWeaponType weaponType, float 
 void UWeaponComponent::ConstructWeaponData()
 {
     // hardcore the values. TODO: build from config file
-    TMap<uint32, FWeaponLevelData> weaponLevelDataMap
+    TMap<uint8, FWeaponLevelData> weaponLevelDataMap
     {
         {
             1, //level
@@ -114,12 +114,15 @@ void UWeaponComponent::FireImpl()
 
         FProjectileData data;
         {
-            data.position  = playerPos + spawnPoint.positionOffset;
-            data.angle     = spawnPoint.angleOffset;
-            data.speed     = currentLevelData.speed;
-            data.damage    = currentLevelData.damage;
+            data.position           = playerPos + spawnPoint.positionOffset;
+            data.angle              = spawnPoint.angleOffset;
+            data.speed              = currentLevelData.speed;
+            data.damage             = currentLevelData.damage;
+            data.collisionType      = GetOwner()->GetCollisionType();
+            data.collisionProfile   = GetOwner()->GetCollisionProfile();
         }
         projectile.lock()->UpdateProjectileData(data);
+        
     }
 }
 
@@ -127,7 +130,7 @@ void UWeaponComponent::LevelUp(EWeaponType weaponType)
 {
     if (weaponType == EWeaponType::All || weaponType == mWeaponData.weaponType)
     {
-        mCurrentLevel = Clamp<uint32>(mCurrentLevel++, 1, mWeaponData.GetMaxWeaponLevel());
+        mCurrentLevel = Clamp<uint8>(mCurrentLevel++, 1, mWeaponData.GetMaxWeaponLevel());
     }
 }
 

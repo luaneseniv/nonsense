@@ -35,9 +35,11 @@ GameApplication::GameApplication()
     testActor.lock()->SetSpeed(300.0f);
 
     TWeakPtr<ASpaceship> newActor = testWorld.lock()->SpawnActor<ASpaceship>();
-    newActor.lock()->SetActorLocation({640.0f, 150.0f});
+    newActor.lock()->SetActorName("Enemy");
     newActor.lock()->SetTexture("SpaceShips/T_Ship_X.png");
-
+    newActor.lock()->SetActorLocation({640.0f, 150.0f});
+    newActor.lock()->SetCollisionType(ECollisionType::ENEMY);
+    newActor.lock()->SetCollisionProfile(ECollisionType::PLAYER);
 
 }
 

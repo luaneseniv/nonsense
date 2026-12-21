@@ -56,19 +56,19 @@ public:
         , maxLevel{0}
     {}
     
-    void UpdateWeaponLevelDataMap(TMap<uint32, FWeaponLevelData>&& inWeaponLevelDataMap)
+    void UpdateWeaponLevelDataMap(TMap<uint8, FWeaponLevelData>&& inWeaponLevelDataMap)
     {
         assertf(inWeaponLevelDataMap.size() > 0, "Input weaponLevelDataMap is empty!");
         weaponLevelDataMap = inWeaponLevelDataMap;
         maxLevel = weaponLevelDataMap.size();
     }
     
-    uint32 GetMaxWeaponLevel() const
+    uint8 GetMaxWeaponLevel() const
     {
         return maxLevel;
     }
     
-    const FWeaponLevelData& GetWeaponDataByLevel(uint32 inLevel) const
+    const FWeaponLevelData& GetWeaponDataByLevel(uint8 inLevel) const
     {
         // already guaranteed at WeaponComponent::IsValidWeaponData()
         return weaponLevelDataMap.at(inLevel);
@@ -79,8 +79,8 @@ public:
     float fireRate; //per second
     
 private:
-    uint32 maxLevel;
-    TMap<uint32, FWeaponLevelData> weaponLevelDataMap;
+    uint8 maxLevel;
+    TMap<uint8, FWeaponLevelData> weaponLevelDataMap;
 };
 
 

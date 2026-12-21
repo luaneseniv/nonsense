@@ -9,7 +9,10 @@ APlayerSpaceship::APlayerSpaceship(UWorld* owningWorld, const FString& texturePa
     , mMovementInput{}
     , mWeaponComponent{ MakeUniquePtr<UWeaponComponent>(this, EWeaponType::Laser) }
 {
+    SetActorName("Player");
     SetSensorBound(sf::Vector2f{-15.0f, 0.0f}, 45.0f);
+    SetCollisionType(ECollisionType::PLAYER);
+    SetCollisionProfile(ECollisionType::ENEMY | ECollisionType::NEUTRAL);
 }
 
 APlayerSpaceship::~APlayerSpaceship()

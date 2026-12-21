@@ -6,7 +6,7 @@
 namespace Nonsense
 {
 
-Application::Application(uint32 windowWidth, uint32 windowHeight,const FString& title, std::uint32_t style)
+Application::Application(uint32 windowWidth, uint32 windowHeight,const FString& title, uint32 style)
     : mWindow{sf::VideoMode({windowWidth, windowHeight}), title, style}
     , mTargetFrameRate{60.0f}
     , mTickClock{}

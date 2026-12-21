@@ -52,10 +52,11 @@ using TMap = std::map<keyType, valueType, pre>;
 template <typename keyType, typename valueType, typename hasher = std::hash<keyType>>
 using TDict = std::unordered_map<keyType, valueType, hasher>;
 
-using FString 	= std::string;
-using uint32 	= unsigned int;
-using uint8 	= unsigned char;
+using FString = std::string;
 
+using uint8 	= std::uint8_t;
+using uint32 	= std::uint32_t;
+using uint64	= std::uint64_t;
 
 
 ////////////////////////////////////////////////////////////
