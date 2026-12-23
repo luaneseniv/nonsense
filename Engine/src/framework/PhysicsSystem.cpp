@@ -64,7 +64,7 @@ b2BodyId PhysicsSystem::AddListener(AActor* listener, bool isBullet)
     shapeDef.material.friction   = 0.3f;
     shapeDef.isSensor            = true;
     shapeDef.enableSensorEvents  = true;
-    shapeDef.filter.categoryBits = listener->GetCollisionType();
+    shapeDef.filter.categoryBits = listener->GetCollisionChannel();
     shapeDef.filter.maskBits     = listener->GetCollisionProfile();
     
     b2ShapeId shapeId = b2CreateCircleShape(bodyId, &shapeDef, &circle);
@@ -116,17 +116,17 @@ void PhysicsSystem::OnEndOverlapEvents(const b2SensorEvents& sensorEvents)
 
             if (b2Shape_IsValid(event.sensorShapeId) && b2Shape_IsValid(event.visitorShapeId))
             {
-                AActor* actor1 = reinterpret_cast<AActor*>(b2Body_GetUserData(b2Shape_GetBody(event.sensorShapeId)));
-                AActor* actor2 = reinterpret_cast<AActor*>(b2Body_GetUserData(b2Shape_GetBody(event.visitorShapeId)));
+                AActor* sensorActor = reinterpret_cast<AActor*>(b2Body_GetUserData(b2Shape_GetBody(event.sensorShapeId)));
+                AActor* visitorActor = reinterpret_cast<AActor*>(b2Body_GetUserData(b2Shape_GetBody(event.visitorShapeId)));
     
-                if (actor1 && !actor1->IsPendingDestroy())
+                if (sensorActor && !sensorActor->IsPendingDestroy())
                 {
-                    actor1->OnActorEndOverlap(actor2);
+                    sensorActor->OnActorEndOverlap(visitorActor);
                 }
             /*   
-                if (actor2 && !actor2->IsPendingDestroy())
+                if (visitorActor && !visitorActor->IsPendingDestroy())
                 {
-                    actor2->OnActorEndOverlap(actor1);
+                    visitorActor->OnActorEndOverlap(actor1);
                 }
             */
             }

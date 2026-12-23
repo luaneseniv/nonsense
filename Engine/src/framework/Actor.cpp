@@ -20,10 +20,10 @@ AActor::AActor(UWorld* owningWorld, const FString& texturePath)
     , mTexture{AssetManager::Get().GetPlaceHolderTexture()}
     , mSprite{*mTexture}
     , mSensorBound{}
-    , mCollisionType{ECollisionType::NONE}
-    , mCollisionProfile(ECollisionType::NONE)
+    , mCollisionChannel{ECollisionChannel::NONE}
+    , mCollisionProfile(ECollisionChannel::NONE)
 {
-    SetTexture(texturePath);
+    SetActorTexture(texturePath);
 }
 
 AActor::~AActor()
@@ -65,7 +65,7 @@ void AActor::Tick(float deltaTime)
     }
 }
 
-void AActor::SetTexture(const FString& texturePath)
+void AActor::SetActorTexture(const FString& texturePath)
 {
     if (texturePath.empty())
         return;
@@ -104,7 +104,7 @@ void AActor::Render(sf::RenderWindow& window)
 
     window.draw(mSprite);
     
-    Debug_DrawColliders(window);
+    // Debug_DrawColliders(window);
 }
 
 bool AActor::IsActorOutOfWindow() const
@@ -139,12 +139,6 @@ bool AActor::IsActorOutOfWindow() const
 }
 
 #pragma region PHYSICS
-void AActor::SetSensorBound(const sf::Vector2f &offset, float radius)
-{
-    mSensorBound.offset = offset;
-    mSensorBound.radius = radius;
-}
-
 void AActor::SetEnablePhysics(bool enable, bool isBullet)
 {
     mPhysicsEnabled = enable;
@@ -195,14 +189,14 @@ void AActor::UpdatePhysicsBodyTransform()
 void AActor::OnActorBeginOverlap(AActor* other)
 {
     // NS_LOG("Actor Begin overlapped");
-    NS_LOG("Visitor %s Begin overlapped with this actor %s", other->GetActorName().c_str(), this->GetActorName().c_str());
+    NS_LOG("Visitor: [%s] Begin overlapped with actor: [%s]", other->GetActorName().c_str(), this->GetActorName().c_str());
 
 }
 
 void AActor::OnActorEndOverlap(AActor* other)
 {
     // NS_LOG("Actor End overlapped");
-    NS_LOG("Visitor %s End overlapped with this actor %s", other->GetActorName().c_str(), this->GetActorName().c_str());
+    NS_LOG("Visitor: [%s] End overlapped with actor: [%s]", other->GetActorName().c_str(), this->GetActorName().c_str());
 }
 
 #pragma region GET-SET

@@ -3,7 +3,7 @@
 #include <SFML/System/Clock.hpp>
 
 #include "framework/Core.h"
-#include "WeaponTypes.h"
+#include "data/weapon/WeaponData.h"
 
 
 namespace Nonsense
@@ -14,21 +14,21 @@ class AActor;
 class UWeaponComponent
 {
 public:
-    UWeaponComponent(AActor* owner, EWeaponType weaponType, float fireRate = 0.2f);
-
-    virtual void ConstructWeaponData();
+    UWeaponComponent(AActor* owner, EWeaponType weaponType);
+    virtual ~UWeaponComponent() = default;
 
     void Fire();
     bool CanFire() const;
     bool IsOnCooldown() const;
     void LevelUp(EWeaponType weaponType);
+    void SwitchWeaponType(EWeaponType newWeaponType);
 
 protected:
-    virtual void FireImpl();
+    void FireImpl();
     bool IsValidWeaponData() const;
 
 protected:
-    FWeaponData mWeaponData;
+    TSharedPtr<const FWeaponData> mWeaponData = nullptr;
     
 private:
     AActor* mOwner;
@@ -42,7 +42,7 @@ public:
 
 // ===================== DEBUG =====================
 public: 
-    virtual void Debug_ForceWeaponLevel();
+    void Debug_ForceWeaponLevel();
 };
 
 } // namespace Nonsense

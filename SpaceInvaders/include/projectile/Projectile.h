@@ -7,17 +7,19 @@ namespace Nonsense
 
 class UWorld;
 struct FProjectileData;
+struct FProjectileSpawnData;
 
 class AProjectile : public AActor
 {
 public:
-    AProjectile(UWorld* owingWorld, AActor* owner, const FString& texturePath = "");
+    AProjectile(UWorld* owingWorld, AActor* owner, const FProjectileData& data);
 
     virtual void Tick(float deltaTime) override;
-    void UpdateProjectileData(const FProjectileData& data);
+    void SetProjectileData(const FProjectileSpawnData& data);
 
 protected:
     virtual void BeginPlay() override;
+    virtual void OnActorBeginOverlap(AActor* other) override;
 
 private: // functions
     virtual void Launch(float deltaTime);

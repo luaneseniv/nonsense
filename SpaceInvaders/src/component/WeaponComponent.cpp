@@ -1,85 +1,24 @@
 #include "component/WeaponComponent.h"
-#include "projectile/ProjectileData.h"
+#include "data/weapon/ProjectileData.h"
+#include "framework/Actor.h"
 #include "framework/World.h"
+#include "projectile/Projectile.h"
 
-// temporary
-#include "projectile/LaserBeam.h"
 
 namespace Nonsense
 {
 
-UWeaponComponent::UWeaponComponent(AActor *owner, EWeaponType weaponType, float fireRate)
+UWeaponComponent::UWeaponComponent(AActor *owner, EWeaponType weaponType)
     : mOwner{owner}
     , mCooldownClock{}
     , mCurrentLevel{1}
-    , mWeaponData{ FWeaponData(weaponType, fireRate) }
+    , mWeaponData{ GetWeaponDataFromType(weaponType) }
 {
-    ConstructWeaponData();
-    
-    assertf(GetOwner(), "Weapon's owner is not valid!");
-    assertf(IsValidWeaponData(), "WeaponData is not constructed");
+    ASSERT_IF(GetOwner(), "Weapon's owner is not valid!");
+    ASSERT_IF(mWeaponData, "Weapon data is not initialized!");
+    ASSERT_IF(IsValidWeaponData(), "WeaponData is not constructed in %s!", GetOwner()->GetActorName().c_str());
 }
 
-void UWeaponComponent::ConstructWeaponData()
-{
-    // hardcore the values. TODO: build from config file
-    TMap<uint8, FWeaponLevelData> weaponLevelDataMap
-    {
-        {
-            1, //level
-            FWeaponLevelData(
-                TArray<FProjectileSpawnData>{ 
-                    FProjectileSpawnData{ {0.0f, -15.0f}, -90.0f } 
-                }
-                , 200.0f, 10.0f) // speed, damage
-        },
-        {
-            2,
-            FWeaponLevelData(
-                TArray<FProjectileSpawnData>{ 
-                    FProjectileSpawnData{ {-15.0f, -15.0f}, -90.0f },
-                    FProjectileSpawnData{ { 15.0f, -15.0f}, -90.0f }
-                }
-                , 240.0f, 15.0f)
-        },
-        {
-            3,
-            FWeaponLevelData(
-                TArray<FProjectileSpawnData>{
-                    FProjectileSpawnData{ {  0.0f, -15.0f}, -90.0f },
-                    FProjectileSpawnData{ {-15.0f, -05.0f}, -95.0f },
-                    FProjectileSpawnData{ { 15.0f, -05.0f}, -85.0f }
-                }
-                , 280.0f, 20.0f)
-        },
-        {
-            4,
-            FWeaponLevelData(
-                TArray<FProjectileSpawnData>{
-                    FProjectileSpawnData{ {-15.0f, -15.0f}, -90.0f },
-                    FProjectileSpawnData{ { 15.0f, -15.0f}, -90.0f },
-                    FProjectileSpawnData{ {-20.0f, -05.0f}, -120.0f },
-                    FProjectileSpawnData{ { 20.0f, -05.0f}, -60.0f }
-                }
-                , 320.0f, 30.0f)
-        },
-        {
-            5,
-            FWeaponLevelData(
-                TArray<FProjectileSpawnData>{
-                    FProjectileSpawnData{ {-15.0f, -15.0f}, -90.0f },
-                    FProjectileSpawnData{ { 15.0f, -15.0f}, -90.0f },
-                    FProjectileSpawnData{ {-15.0f, -05.0f}, -100.0f },
-                    FProjectileSpawnData{ { 15.0f, -05.0f}, -80.0f },
-                    FProjectileSpawnData{ {-20.0f, -00.0f}, -120.0f },
-                    FProjectileSpawnData{ { 20.0f, -00.0f}, -60.0f }
-                }
-                , 360.0f, 40.0f)
-        }
-    };
-
-    mWeaponData.UpdateWeaponLevelDataMap(MoveTemp(weaponLevelDataMap));
-}
 
 void UWeaponComponent::Fire()
 {
@@ -96,71 +35,89 @@ bool UWeaponComponent::CanFire() const
 
 bool UWeaponComponent::IsOnCooldown() const
 {
-    return mCooldownClock.getElapsedTime().asSeconds() < mWeaponData.fireRate;
+    return mCooldownClock.getElapsedTime().asSeconds() < mWeaponData->GetFireRate();
 }
 
 void UWeaponComponent::FireImpl()
 {
     mCooldownClock.restart();
 
-    FWeaponLevelData currentLevelData = mWeaponData.GetWeaponDataByLevel(GetCurrentWeaponLevel());
-    const sf::Vector2f playerPos = GetOwner()->GetActorLocation();
+    const FWeaponLevelData currentLevelData = mWeaponData->GetWeaponLevelData(GetCurrentWeaponLevel());
+    const FProjectileData projectileData = mWeaponData->GetProjectileData();
+    NS_LOG("Firing Weapon Type: %d - Level = %d", static_cast<int>(mWeaponData->GetWeaponType()), mCurrentLevel);
     
-    // TODO: get projectile class from weapon type
     for(const auto& spawnPoint : currentLevelData.spawnPoints)
     {
         // Spawn the projectile
-        TWeakPtr<AProjectile> projectile = GetOwner()->GetCurrentWorld()->SpawnActor<ALaserBeam>(GetOwner());
+        TWeakPtr<AProjectile> projectile = GetOwner()->GetCurrentWorld()->SpawnActor<AProjectile>(GetOwner(), projectileData);
 
-        FProjectileData data;
+        FProjectileSpawnData data;
         {
-            data.position           = playerPos + spawnPoint.positionOffset;
-            data.angle              = spawnPoint.angleOffset;
+            data.location           = GetOwner()->GetActorLocation() + spawnPoint.positionOffset;
+            data.angle              = GetOwner()->GetActorRotation() + spawnPoint.angleOffset;
             data.speed              = currentLevelData.speed;
             data.damage             = currentLevelData.damage;
-            data.collisionType      = GetOwner()->GetCollisionType();
+
             data.collisionProfile   = GetOwner()->GetCollisionProfile();
         }
-        projectile.lock()->UpdateProjectileData(data);
-        
+        projectile.lock()->SetProjectileData(data);
     }
 }
 
 void UWeaponComponent::LevelUp(EWeaponType weaponType)
 {
-    if (weaponType == EWeaponType::All || weaponType == mWeaponData.weaponType)
+    if (weaponType == EWeaponType::All || weaponType == mWeaponData->GetWeaponType())
     {
-        mCurrentLevel = Clamp<uint8>(mCurrentLevel++, 1, mWeaponData.GetMaxWeaponLevel());
+        mCurrentLevel = Clamp<uint8>(mCurrentLevel + 1, 1, mWeaponData->GetMaxWeaponLevel());
+        NS_LOG("Weapon Type: %d - Level = %d", static_cast<int>(weaponType), mCurrentLevel);
+    }
+    else
+    {
+        SwitchWeaponType(weaponType);
+    }
+}
+
+void UWeaponComponent::SwitchWeaponType(EWeaponType newWeaponType)
+{
+    if (auto newWeaponData = GetWeaponDataFromType(newWeaponType))
+    {
+        mWeaponData = newWeaponData;
+        mCurrentLevel = 1; // reset the weapon's level
+    }
+    else
+    {
+        ASSERT_IF(false, "Invalid weapon data type %d", static_cast<int>(newWeaponType));
     }
 }
 
 bool UWeaponComponent::IsValidWeaponData() const
 {
-    return mWeaponData.GetMaxWeaponLevel() > 0;
+    return mWeaponData->GetMaxWeaponLevel() > 0;
 }
 
 void UWeaponComponent::Debug_ForceWeaponLevel()
 {
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Num1))
     {
-        mCurrentLevel = 1;
+        LevelUp(EWeaponType::Laser);
+        sf::sleep(sf::milliseconds(100.0f));
     }
     else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Num2))
     {
-        mCurrentLevel = 2;
+        LevelUp(EWeaponType::MiniGun);
+        sf::sleep(sf::milliseconds(100.0f));
     }
     else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Num3))
     {
-        mCurrentLevel = 3;
+        LevelUp(EWeaponType::Missile);
+        sf::sleep(sf::milliseconds(100.0f));
     }
     else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Num4))
     {
-        mCurrentLevel = 4;
+        LevelUp(EWeaponType::Plasma);
+        sf::sleep(sf::milliseconds(100.0f));
     }
-    else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Num5))
-    {
-        mCurrentLevel = 5;
-    }
+    
 }
 
 } // namespace Nonsense

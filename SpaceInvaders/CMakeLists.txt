@@ -10,16 +10,15 @@ add_executable(${GAME_TARGET_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/include/player/PlayerSpaceship.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/player/PlayerSpaceship.cpp
 
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/WeaponTypes.h
-
     ${CMAKE_CURRENT_SOURCE_DIR}/include/component/WeaponComponent.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/component/WeaponComponent.cpp
 
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/projectile/ProjectileData.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/data/weapon/WeaponData.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/data/weapon/WeaponData.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/data/weapon/ProjectileData.h
+
     ${CMAKE_CURRENT_SOURCE_DIR}/include/projectile/Projectile.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/projectile/Projectile.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/projectile/LaserBeam.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/projectile/LaserBeam.cpp
 )
 
 # Defined macros for each build config

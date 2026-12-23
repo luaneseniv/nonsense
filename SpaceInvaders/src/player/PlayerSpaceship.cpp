@@ -7,12 +7,12 @@ namespace Nonsense
 APlayerSpaceship::APlayerSpaceship(UWorld* owningWorld, const FString& texturePath)
     : ASpaceship{owningWorld, texturePath}
     , mMovementInput{}
-    , mWeaponComponent{ MakeUniquePtr<UWeaponComponent>(this, EWeaponType::Laser) }
 {
     SetActorName("Player");
-    SetSensorBound(sf::Vector2f{-15.0f, 0.0f}, 45.0f);
-    SetCollisionType(ECollisionType::PLAYER);
-    SetCollisionProfile(ECollisionType::ENEMY | ECollisionType::NEUTRAL);
+    EquipWeapon(EWeaponType::Laser);
+    SetActorSensorBound( FSensorBound{sf::Vector2f{-15.0f, 0.0f}, 45.0f} );
+    SetCollisionChannel(ECollisionChannel::PLAYER);
+    SetCollisionProfile(ECollisionChannel::ENEMY | ECollisionChannel::NEUTRAL | ECollisionChannel::PROJECTILE);
 }
 
 APlayerSpaceship::~APlayerSpaceship()
@@ -28,8 +28,7 @@ void APlayerSpaceship::Tick(float deltaTime)
     HandleInput();
     ConsumeInput();
 
-    if (mWeaponComponent)
-        mWeaponComponent->Debug_ForceWeaponLevel();
+    GetWeaponComponent().Debug_ForceWeaponLevel();
 }
 
 void APlayerSpaceship::HandleInput()
@@ -98,24 +97,5 @@ void APlayerSpaceship::ResetMovementInput()
     mMovementInput.y = 0.0f;
 }
 
-void APlayerSpaceship::Attack()
-{
-    if (mWeaponComponent)
-    {
-        mWeaponComponent->Fire();
-    }
-}
-
-UWeaponComponent& APlayerSpaceship::GetWeaponComponent()
-{
-    assertf(mWeaponComponent, "WeaponComponent is not valid!");
-    return *mWeaponComponent.get();
-}
-
-const UWeaponComponent& APlayerSpaceship::GetWeaponComponent() const
-{
-    assertf(mWeaponComponent, "WeaponComponent is not valid!");
-    return *mWeaponComponent.get();
-}
 
 } // namespace Nonsense

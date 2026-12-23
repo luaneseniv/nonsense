@@ -35,7 +35,7 @@ TSharedPtr<sf::Texture> AssetManager::GetPlaceHolderTexture() const
     if (!mPlaceHolderTexture)
     {
         sf::Image img(sf::Vector2u{16, 16}, sf::Color::White);
-        mPlaceHolderTexture = MakeSharePtr<sf::Texture>(img);
+        mPlaceHolderTexture = MakeSharedPtr<sf::Texture>(img);
     }
 
     return mPlaceHolderTexture;

@@ -3,7 +3,6 @@
 
 namespace Nonsense
 {
-class UWeaponComponent;
 
 class APlayerSpaceship final : public ASpaceship
 {
@@ -12,7 +11,6 @@ public:
     ~APlayerSpaceship();
 
     void Tick(float deltaTime) override;
-    void Attack() override;
 
 private:
     void HandleInput();
@@ -22,11 +20,6 @@ private:
 
 private:
     sf::Vector2f mMovementInput;
-    TUniquePtr<UWeaponComponent> mWeaponComponent;
-
-public:
-    UWeaponComponent& GetWeaponComponent();
-    const UWeaponComponent& GetWeaponComponent() const;
 
 };
 
