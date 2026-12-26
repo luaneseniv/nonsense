@@ -191,7 +191,7 @@ void PhysicsSystem::Debug_InitDrawer(sf::RenderWindow &window)
 
 void PhysicsSystem::Debug_DrawCircle(b2Vec2 center, float radius, b2HexColor color, void* context) 
 {
-    const auto window = static_cast<sf::RenderWindow*>(context);
+    const auto window = reinterpret_cast<sf::RenderWindow*>(context);
 
     sf::Vector2f location{ (center.x - radius) * 100.0f, (center.y - radius)  * 100.0f};
 

@@ -83,9 +83,6 @@ public: // Getters Setters
     void SetCollisionChannel(uint64 collisionChannel) { mCollisionChannel = collisionChannel; }
     void SetCollisionProfile(uint64 collisionProfile) { mCollisionProfile = collisionProfile; }
 
-// ===================== DEBUG =====================
-public:
-    void Debug_DrawColliders(sf::RenderWindow& window);
 };
 
 

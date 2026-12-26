@@ -103,8 +103,7 @@ void AActor::Render(sf::RenderWindow& window)
         return;
 
     window.draw(mSprite);
-    
-    // Debug_DrawColliders(window);
+
 }
 
 bool AActor::IsActorOutOfWindow() const
@@ -253,31 +252,6 @@ sf::Vector2f AActor::GetActorPivot() const
 }
 #pragma endregion // GET_SET
 
-
-#pragma region DEBUG
-void AActor::Debug_DrawColliders(sf::RenderWindow& window)
-{
-    const int shapeCount = b2Body_GetShapeCount(mPhysicsBody);
-    
-    if (shapeCount > 0)
-    {
-        b2ShapeId shapeIds[shapeCount];
-
-        for (int i = 0; i < shapeCount; ++i)
-        {
-            const b2Transform bodyTransform = b2Body_GetTransform(mPhysicsBody);
-    
-            b2Body_GetShapes(mPhysicsBody, shapeIds, shapeCount);
-    
-            const b2Circle circle = b2Shape_GetCircle(shapeIds[i]);
-            const b2Vec2 pos = b2TransformPoint(bodyTransform, circle.center);
-            const float radius = circle.radius;
-    
-            PhysicsSystem::Get().Debug_DrawCircle(pos, radius, b2_colorWhite, &window);
-        }
-    }
-}
-#pragma endregion //DEBUG
 
 } // namespace Nonsene
 

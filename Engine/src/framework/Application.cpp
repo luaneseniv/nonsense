@@ -141,8 +141,6 @@ void Application::Render()
     {
         Debug_ShowFPS();
 
-        // Draw debug shapes
-        PhysicsSystem::Get().Debug_Draw();
     }
 #endif //DEVELOPMENT_BUILD
 
