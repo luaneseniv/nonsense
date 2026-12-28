@@ -75,6 +75,7 @@ void AActor::SetActorTexture(const FString& texturePath)
     if(newTexture)
     {
         mTexture = newTexture;
+        mTexture->setSmooth(true);
         // Update the texture
         mSprite.setTexture(*mTexture);
     
