@@ -5,6 +5,8 @@
 namespace Nonsense
 {
 
+// struct sf::ContextSettings;
+
 class GameApplication : public Application
 {
 public:
@@ -14,6 +16,9 @@ public:
 protected:
     virtual void Tick(float deltaTime) override;
     
+
+private:
+    static sf::ContextSettings GetWindowContextSettings();
 
 private:
     // testing

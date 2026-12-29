@@ -6,8 +6,8 @@
 namespace Nonsense
 {
 
-Application::Application(uint32 windowWidth, uint32 windowHeight,const FString& title, uint32 style)
-    : mWindow{sf::VideoMode({windowWidth, windowHeight}), title, style}
+Application::Application(uint32 windowWidth, uint32 windowHeight,const FString& title, uint32 style, sf::State state, const sf::ContextSettings& settings)
+    : mWindow{sf::VideoMode({windowWidth, windowHeight}), title, style, state, settings}
     , mTargetFrameRate{60.0f}
     , mTickClock{}
     , mCurrentWorld{nullptr}

@@ -18,10 +18,13 @@ namespace Nonsense
 
 TWeakPtr<ASpaceship> enemyActor;
 
-GameApplication::GameApplication()
-    : Application{1280, 720, "Space Invaders", sf::Style::Titlebar | sf::Style::Close} // sf::Style::None : frameless, no titlebar
+GameApplication::GameApplication()  // use sf::Style::None : frameless, no titlebar
+    : Application::Application{ 1280, 720, "Space Invaders", sf::Style::Titlebar | sf::Style::Close, sf::State::Windowed, GetWindowContextSettings() }
 {
-    SetTargetFramerate(60.0f);
+    sf::ContextSettings settings;
+    settings.antiAliasingLevel = 8;
+
+    SetTargetFramerate(120.0f);
     AssetManager::Get().SetContentDirectory(GetContentDirectory());
     
 #ifdef DEVELOPMENT_BUILD
@@ -66,6 +69,13 @@ void GameApplication::Tick(float deltaTime)
     // {
     //     enemyActor.lock()->Attack();
     // }
+}
+
+sf::ContextSettings GameApplication::GetWindowContextSettings()
+{
+    sf::ContextSettings settings;
+    settings.antiAliasingLevel = 8;
+    return settings;
 }
 
 } // namespace Nonsense

@@ -10,7 +10,7 @@ class UWorld;
 class Application
 {
 public:
-    Application(uint32 windowWidth, uint32 windowHeight,const FString& title, uint32 style);
+    Application(uint32 windowWidth, uint32 windowHeight,const FString& title, uint32 style, sf::State state = sf::State::Windowed, const sf::ContextSettings& settings = {});
     ~Application();
     void Run();
 
